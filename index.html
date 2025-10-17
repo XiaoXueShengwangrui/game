@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="快来挑战全新打地鼠小游戏，支持难度选择和完美移动端体验，随时随地分享给好友。">
+  <meta property="og:title" content="打地鼠大作战">
+  <meta property="og:description" content="秒开打地鼠小游戏：支持难度切换、移动端优化与微信分享，一起挑战高分！">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>打地鼠大作战</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div id="orientation-warning" role="status" aria-live="polite">
+    请切换到竖屏模式以获得最佳游戏体验
+  </div>
+  <main class="game-shell">
+    <header class="status-bar">
+      <span id="difficulty-display" aria-live="polite">简单模式</span>
+      <span id="score-display" aria-live="polite">得分：0</span>
+      <span id="timer-display" aria-live="polite">剩余时间：30s</span>
+    </header>
+    <section id="board" class="board" role="grid" aria-label="打地鼠游戏板">
+      <button class="hole" data-index="0" role="gridcell" aria-label="打地鼠洞口 1"></button>
+      <button class="hole" data-index="1" role="gridcell" aria-label="打地鼠洞口 2"></button>
+      <button class="hole" data-index="2" role="gridcell" aria-label="打地鼠洞口 3"></button>
+      <button class="hole" data-index="3" role="gridcell" aria-label="打地鼠洞口 4"></button>
+      <button class="hole" data-index="4" role="gridcell" aria-label="打地鼠洞口 5"></button>
+      <button class="hole" data-index="5" role="gridcell" aria-label="打地鼠洞口 6"></button>
+      <button class="hole" data-index="6" role="gridcell" aria-label="打地鼠洞口 7"></button>
+      <button class="hole" data-index="7" role="gridcell" aria-label="打地鼠洞口 8"></button>
+      <button class="hole" data-index="8" role="gridcell" aria-label="打地鼠洞口 9"></button>
+    </section>
+  </main>
+  <section id="start-screen" class="overlay" aria-modal="true" role="dialog">
+    <div class="overlay-card">
+      <h1>打地鼠大作战</h1>
+      <p>选择难度后开始挑战，30秒内尽可能多地打中地鼠！</p>
+      <div class="difficulty-selector" role="group" aria-label="选择游戏难度">
+        <button class="difficulty-button active" data-difficulty="easy">简单模式<br><small>地鼠每2秒出现</small></button>
+        <button class="difficulty-button" data-difficulty="medium">中等模式<br><small>地鼠每1.5秒出现</small></button>
+        <button class="difficulty-button" data-difficulty="hard">困难模式<br><small>地鼠每1秒出现</small></button>
+      </div>
+      <button id="start-button" class="primary-button">开始游戏</button>
+    </div>
+  </section>
+  <section id="end-screen" class="overlay" aria-modal="true" role="dialog" hidden>
+    <div class="overlay-card">
+      <h2>挑战结束</h2>
+      <p id="final-score">本次得分：0</p>
+      <div class="difficulty-selector" role="group" aria-label="重新选择游戏难度">
+        <button class="difficulty-button active" data-difficulty="easy">简单模式<br><small>地鼠每2秒出现</small></button>
+        <button class="difficulty-button" data-difficulty="medium">中等模式<br><small>地鼠每1.5秒出现</small></button>
+        <button class="difficulty-button" data-difficulty="hard">困难模式<br><small>地鼠每1秒出现</small></button>
+      </div>
+      <button id="restart-button" class="primary-button">再来一局</button>
+      <button id="share-hint" class="secondary-button" type="button">分享到微信</button>
+    </div>
+  </section>
+</body>
+</html>
