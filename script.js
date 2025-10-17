@@ -27,6 +27,7 @@ let spawnTimer = null;
 let hideTimer = null;
 let timerInterval = null;
 let lastPointerId = null;
+let scoreBumpTimer = null;
 
 const isPortraitQuery = window.matchMedia("(orientation: portrait)");
 
@@ -98,6 +99,11 @@ const startGame = () => {
   countdown = 30;
   updateScore();
   updateTimer();
+  scoreDisplay.classList.remove("bump");
+  if (scoreBumpTimer) {
+    window.clearTimeout(scoreBumpTimer);
+    scoreBumpTimer = null;
+  }
   resetBoard();
   startScreen.hidden = true;
   endScreen.hidden = true;
@@ -112,8 +118,27 @@ const endGame = () => {
   isPlaying = false;
   clearInterval(timerInterval);
   resetBoard();
+  scoreDisplay.classList.remove("bump");
+  if (scoreBumpTimer) {
+    window.clearTimeout(scoreBumpTimer);
+    scoreBumpTimer = null;
+  }
   finalScore.textContent = `本次得分：${score}`;
   endScreen.hidden = false;
+};
+
+const triggerScoreBump = () => {
+  scoreDisplay.classList.remove("bump");
+  // Force reflow so animation can restart each time.
+  void scoreDisplay.offsetWidth;
+  scoreDisplay.classList.add("bump");
+  if (scoreBumpTimer) {
+    window.clearTimeout(scoreBumpTimer);
+  }
+  scoreBumpTimer = window.setTimeout(() => {
+    scoreDisplay.classList.remove("bump");
+    scoreBumpTimer = null;
+  }, 420);
 };
 
 const handleStrike = (event) => {
@@ -129,8 +154,9 @@ const handleStrike = (event) => {
   if (currentTarget === activeHole && currentTarget.classList.contains("active")) {
     score += 1;
     updateScore();
+    triggerScoreBump();
     currentTarget.classList.add("hit");
-    window.setTimeout(() => currentTarget.classList.remove("hit"), 180);
+    window.setTimeout(() => currentTarget.classList.remove("hit"), 360);
     currentTarget.classList.remove("active");
     activeHole = null;
   }
